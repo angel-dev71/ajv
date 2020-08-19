@@ -35,7 +35,7 @@ const def: KeywordDefinition = {
       reportError(cxt, def.error as KeywordErrorDefinition)
       gen.code(`} else {`)
       resetErrorsCount(gen, errsCount)
-      if (it.opts.allErrors) gen.code(`}`)
+      if (it.allErrors) gen.code(`}`)
     } else {
       fail(`${data}.length === 0`)
     }
