@@ -39,7 +39,7 @@ describe("strict option with keywords (replaced strictKeywords)", () => {
   })
 
   describe('strict = "log"', () => {
-    it('should log a warning given an unknown keyword in the schema root when strict is "log"', () => {
+    it("should log an error given an unknown keyword in the schema root", () => {
       var output = {}
       var ajv = new Ajv({
         strict: "log",
