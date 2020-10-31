@@ -20,12 +20,13 @@ const def: CodeKeywordDefinition = {
   error,
   code(cxt: KeywordCxt) {
     const {gen, schema, parentSchema, data, it} = cxt
-    const len = gen.const("len", _`${data}.length`)
     const {items} = parentSchema
     if (!Array.isArray(items)) {
       checkStrictMode(it, '"additionalItems" without "items" is ignored')
       return
     }
+    it.items = true
+    const len = gen.const("len", _`${data}.length`)
     if (schema === false) {
       cxt.setParams({len: items.length})
       cxt.pass(_`${len} <= ${items.length}`)
